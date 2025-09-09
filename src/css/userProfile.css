@@ -1,0 +1,141 @@
+/* --- Layout Container --- */
+.upf-card-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 100px;
+}
+
+/* --- Card --- */
+.upf-card {
+  display: flex;
+  flex-direction: row;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0px -1px 28px rgba(176, 26, 141, 0.166);
+  padding: 1.5rem 1.8rem;
+  max-width: 600px; /* ✅ tighter width */
+  width: fit-content; /* ✅ auto-resize to content */
+  align-items: flex-start;
+  gap: 1.5rem;
+  animation: fadeIn 0.5s ease-out, slideIn 0.5s ease-out;
+}
+
+/* --- Avatar --- */
+.upf-avatar {
+  width: 140px;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  flex-shrink: 0;
+}
+
+/* --- Info Sections --- */
+.upf-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+/* Header block */
+.upf-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.upf-name {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #2d2d2d;
+}
+
+.upf-field {
+  font-size: 1rem;
+  color: #555;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.upf-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+/* Conditional Yes/No coloring */
+.upf-field strong.yes {
+  color: #15bb58;
+}
+
+.upf-field strong.no {
+  color: #f37021;
+}
+
+/* --- Social Icons --- */
+.upf-links {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.upf-social-icon {
+  color: #b01a8e;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.upf-social-icon:hover {
+  transform: scale(1.15);
+  color: #f37021;
+}
+
+/* --- Animations --- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(40px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+/* --- Responsive Layout --- */
+@media (max-width: 700px) {
+  .upf-card {
+    flex-direction: column;
+    align-items: center;
+    width: 90%;
+    text-align: center;
+  }
+  .upf-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+  }
+
+  .upf-info {
+    align-items: center;
+  }
+
+  .upf-header,
+  .upf-details {
+    align-items: center;
+  }
+
+  .upf-field {
+    justify-content: center;
+  }
+}
